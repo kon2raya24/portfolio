@@ -481,7 +481,7 @@
     { q: "Do you have a side project quota?",
       aliases: ["moonlighting", "side project", "side work", "freelance on the side"],
       category: "hire",
-      a: "I'm currently full-time at AAI. Open to <strong>contract on the side</strong> with reasonable scope (5-10 hrs/week) — but full-time + a separate sustained contract is a hard no. Honest about availability." },
+      a: "I'm currently full-time at Suhay OPC. Open to <strong>contract on the side</strong> with reasonable scope (5-10 hrs/week) — but full-time + a separate sustained contract is a hard no. Honest about availability." },
 
     { q: "Hourly rate?",
       aliases: ["hourly", "hourly rate", "rate per hour", "$/hr"],
