@@ -1,6 +1,6 @@
 /* ==========================================================================
    Front page behaviour (v7.0). Vanilla, no dependencies.
-   Telemetry (views, GitHub, git log) is ported from the old player-file.js
+   Telemetry (GitHub, git log) is ported from the old player-file.js
    with the same endpoints, cache keys and fallbacks.
    ========================================================================== */
 (function () {
@@ -247,41 +247,6 @@
 	}
 
 	if (!window.fetch) return;
-
-	/* ---------------------------------------------------------------------
-	   Views counter — counterapi.dev, same namespace/key + session guard
-	   as the classic UI so counts stay consistent across both.
-	   --------------------------------------------------------------------- */
-	(function views() {
-		var el = $('[data-views]');
-		if (!el) return;
-		var BASE = 'https://api.counterapi.dev/v1/kon2raya-portfolio/views';
-		/* Read with a trailing slash: the no-slash URL 301-redirects without
-		   CORS headers, so the browser blocks it. (/up needs no slash.) */
-		var READ = BASE + '/';
-		var UP = BASE + '/up';
-		var SESS = 'portfolio.views.incremented';
-		function parseCount(data) {
-			if (!data) return null;
-			if (typeof data.count === 'number') return data.count;
-			if (data.data && typeof data.data.count === 'number') return data.data.count;
-			return null;
-		}
-		var incremented = false;
-		try { incremented = !!sessionStorage.getItem(SESS); } catch (e) {}
-		function get(url, retry) {
-			fetch(url)
-				.then(function (r) { return r.json(); })
-				.then(function (data) {
-					var n = parseCount(data);
-					if (n != null && n > 0) el.textContent = n.toLocaleString();
-					if (n != null && !incremented) { try { sessionStorage.setItem(SESS, '1'); } catch (e) {} }
-					if (n == null && retry) setTimeout(function () { get(READ, false); }, 5000);
-				})
-				.catch(function () { if (retry) setTimeout(function () { get(READ, false); }, 5000); });
-		}
-		get(incremented ? READ : UP, true);
-	})();
 
 	/* ---------------------------------------------------------------------
 	   GitHub — 30-min localStorage cache with stale tolerance

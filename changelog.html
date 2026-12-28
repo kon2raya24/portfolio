@@ -186,11 +186,29 @@
   <ol class="log-list">
 
     <!-- LATEST -->
-    <li class="log-entry log-entry--latest" id="v8-6">
+    <li class="log-entry log-entry--latest" id="v8-7">
+      <div class="log-head">
+        <span class="log-version">v<span class="num">8.7</span></span>
+        <span class="log-date">2026-12-28</span>
+        <span class="log-tag log-tag--latest">LATEST</span>
+        <span class="log-tag">performance</span>
+      </div>
+      <p class="log-summary">
+        <strong>A lighter front page.</strong> The first load drops from 3.1 MB to about 220 KB, and the mobile
+        Lighthouse score goes from 84 to 94 in a like-for-like local test.
+      </p>
+      <ul>
+        <li><strong style="color:var(--brand);">~</strong> Project thumbnails are resized and load only when you scroll near them; the portrait is now WebP and the web fonts no longer block the first paint.</li>
+        <li><strong style="color:var(--brand);">~</strong> Accessibility: readable contrast on the dimmed intro text, underlined links inside paragraphs, bigger footer tap targets and cleaner labels for screen readers.</li>
+        <li><strong style="color:var(--brand);">~</strong> The ASCII portrait stops drawing while it is off screen, and project cards line up evenly on phones.</li>
+        <li><strong style="color:var(--brand);">~</strong> Removed the site-views counter from the front page and classic: the service behind it shut down, and classic was filling the gap with a made-up number.</li>
+      </ul>
+    </li>
+
+    <li class="log-entry" id="v8-6">
       <div class="log-head">
         <span class="log-version">v<span class="num">8.6</span></span>
         <span class="log-date">2026-10-28</span>
-        <span class="log-tag log-tag--latest">LATEST</span>
         <span class="log-tag">theme</span>
       </div>
       <p class="log-summary">

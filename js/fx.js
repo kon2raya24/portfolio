@@ -141,11 +141,10 @@
 	(function statement() {
 		var el = $('[data-words]');
 		if (!el) return;
-		/* wrap words for the visual effect; aria-label keeps one clean string */
-		el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-		el.innerHTML = el.innerHTML.split(/(\s+)/).map(function (part) {
-			return /^\s+$/.test(part) || !part ? part : '<span class="wd" aria-hidden="true">' + part + '</span>';
-		}).join('');
+		/* wrap words for the visual effect; screen readers get one clean copy */
+		el.innerHTML = '<span class="sr-only">' + el.innerHTML + '</span><span aria-hidden="true">' + el.innerHTML.split(/(\s+)/).map(function (part) {
+			return /^\s+$/.test(part) || !part ? part : '<span class="wd">' + part + '</span>';
+		}).join('') + '</span>';
 		var words = $$('.wd', el);
 		if (reduced) { words.forEach(function (s) { s.classList.add('is-lit'); }); return; }
 		onScroll(function () {
@@ -322,7 +321,8 @@
 			});
 			stage.addEventListener('pointerleave', function () { over = false; target = 50; });
 		}
-		if ('IntersectionObserver' in w) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(fig);
+		var raf = 0;
+		if ('IntersectionObserver' in w) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(fig);
 		var lastShimmer = 0;
 		function loop(now) {
 			if (!introDone) {
@@ -348,12 +348,13 @@
 				fig.style.setProperty('--split', cur.toFixed(2) + '%');
 				if (now - lastShimmer > 140) { lastShimmer = now; draw(0.035); }
 			}
-			requestAnimationFrame(loop);
+			/* off screen: stop until the observer above restarts it */
+			raf = introDone && !visible ? 0 : requestAnimationFrame(loop);
 		}
 		/* start on a real frame timestamp: calling loop(0) directly made the
 		   first measured interval huge and skipped the intro when the photo
 		   was already cached */
-		requestAnimationFrame(loop);
+		raf = requestAnimationFrame(loop);
 	})();
 
 	/* ---------------------------------------------------------------------

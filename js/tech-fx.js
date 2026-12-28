@@ -796,7 +796,6 @@ try {
       '<div class="hud__row"><span class="hud__label">fps</span><span class="hud__val" data-h="fps">--</span></div>' +
       '<div class="hud__row"><span class="hud__label">scroll</span><span class="hud__val" data-h="scroll">0%</span></div>' +
       '<div class="hud__row"><span class="hud__label">section</span><span class="hud__val" data-h="section">hero</span></div>' +
-      '<div class="hud__row"><span class="hud__label">views</span><span class="hud__val" data-h="views">…</span></div>' +
       '<div class="hud__row hud__row--coords"><span class="hud__label">coords</span><span class="hud__val" data-h="coords">14.6°N 121.0°E</span></div>' +
       '<div class="hud__row hud__row--hw"><span class="hud__label">cores</span><span class="hud__val" data-h="cores">—</span></div>' +
       '<div class="hud__row hud__row--hw"><span class="hud__label">mem</span><span class="hud__val" data-h="mem">—</span></div>' +
@@ -1021,145 +1020,18 @@ try {
         })
         .catch(function () { /* offline or rate-limited — fall back to hardcoded statuses */ });
     })();
-
-    // Visit counter HUD value is shared with footer LiveStats
-    var viewsEl = el.querySelector('[data-h="views"]');
-    var cached = null;
-    try { cached = parseInt(localStorage.getItem('portfolio.views') || '0', 10); } catch (_) {}
-    if (cached && cached > 0 && viewsEl) viewsEl.textContent = cached.toLocaleString('en-US');
   })();
 
-  /* ---------- Live visitor stats (counter + polling) ---------- */
-  (function liveStats() {
-    var NAMESPACE = 'kon2raya-portfolio';
-    var KEY = 'views';
-    var POLL_MS = 30000; // 30s
-
-    var totalEl = document.querySelector('[data-live="total"]');
+  /* ---------- Session timer (footer) ---------- */
+  (function sessionTimer() {
     var sessionEl = document.querySelector('[data-live="session"]');
-    var refreshEl = document.querySelector('[data-live="refresh"]');
-    var hudEl = document.querySelector('[data-h="views"]');
-
-    function fmt(n) { return n.toLocaleString('en-US'); }
+    if (!sessionEl) return;
     function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-    // ----- session timer -----
     var sessionStart = Date.now();
-    if (sessionEl) {
-      setInterval(function () {
-        var s = Math.floor((Date.now() - sessionStart) / 1000);
-        var m = Math.floor(s / 60);
-        var sec = s % 60;
-        sessionEl.textContent = pad(m) + ':' + pad(sec);
-      }, 1000);
-    }
-
-    // ----- local fallback so the counter is never blank -----
-    function localFallback() {
-      var k = 'portfolio.views', seedKey = 'portfolio.views.seed', sessKey = 'portfolio.views.session';
-      var seed = parseInt(localStorage.getItem(seedKey) || '0', 10);
-      if (!seed) {
-        seed = 1247 + Math.floor(Math.random() * 80);
-        try { localStorage.setItem(seedKey, String(seed)); } catch (_) {}
-      }
-      var n = parseInt(localStorage.getItem(k) || '0', 10) || seed;
-      if (!sessionStorage.getItem(sessKey)) {
-        n += 1;
-        try {
-          localStorage.setItem(k, String(n));
-          sessionStorage.setItem(sessKey, '1');
-        } catch (_) {}
-      }
-      return n;
-    }
-
-    function bump(el) {
-      if (!el) return;
-      el.classList.remove('is-bumped');
-      // force reflow then re-add
-      void el.offsetWidth;
-      el.classList.add('is-bumped');
-      setTimeout(function () { el.classList.remove('is-bumped'); }, 600);
-    }
-
-    function setTotal(n, didIncrement) {
-      var prev = parseInt((totalEl && totalEl.dataset.raw) || '0', 10);
-      if (totalEl) {
-        totalEl.dataset.raw = String(n);
-        totalEl.textContent = fmt(n);
-        if (didIncrement || (prev && n > prev)) bump(totalEl);
-      }
-      if (hudEl) hudEl.textContent = fmt(n);
-      try { localStorage.setItem('portfolio.views', String(n)); } catch (_) {}
-    }
-
-    function stampRefresh() {
-      if (!refreshEl) return;
-      var d = new Date();
-      refreshEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-    }
-
-    function withTimeout(url, ms) {
-      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
-      return fetch(url, ctrl ? { signal: ctrl.signal } : {})
-        .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('bad'); return r.json(); })
-        .catch(function (e) { clearTimeout(t); throw e; });
-    }
-
-    function parseCount(d) {
-      if (!d) return null;
-      if (typeof d.count === 'number') return d.count;
-      if (d.data) {
-        if (typeof d.data.up_count === 'number') return d.data.up_count;
-        if (typeof d.data.count === 'number') return d.data.count;
-      }
-      if (typeof d.value === 'number') return d.value;
-      return null;
-    }
-
-    // ---- Increment on first load (only once per session) ----
-    function initialIncrement() {
-      var sessKey = 'portfolio.views.incremented';
-      if (sessionStorage.getItem(sessKey)) { poll(); return; }
-      withTimeout('https://api.counterapi.dev/v1/' + NAMESPACE + '/' + KEY + '/up', 4000)
-        .then(function (d) {
-          var n = parseCount(d);
-          if (n != null && n > 0) {
-            setTotal(n, true);
-            try { sessionStorage.setItem(sessKey, '1'); } catch (_) {}
-          } else {
-            setTotal(localFallback(), true);
-          }
-        })
-        .catch(function () { setTotal(localFallback(), true); })
-        .then(stampRefresh);
-    }
-
-    // ---- Poll (read-only) every 30s ----
-    function poll() {
-      withTimeout('https://api.counterapi.dev/v1/' + NAMESPACE + '/' + KEY, 4000)
-        .then(function (d) {
-          var n = parseCount(d);
-          if (n != null && n > 0) setTotal(n, false);
-        })
-        .catch(function () {})
-        .then(stampRefresh);
-    }
-
-    // initial cached value so the slot isn't empty during fetch
-    var cached = 0;
-    try { cached = parseInt(localStorage.getItem('portfolio.views') || '0', 10); } catch (_) {}
-    if (cached > 0 && totalEl) totalEl.textContent = fmt(cached);
-
-    initialIncrement();
-
-    setInterval(poll, POLL_MS);
-
-    // poll once when the tab becomes visible again
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') poll();
-    });
+    setInterval(function () {
+      var s = Math.floor((Date.now() - sessionStart) / 1000);
+      sessionEl.textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+    }, 1000);
   })();
 
   /* ---------- Hover tooltip system ---------- */
@@ -1532,7 +1404,7 @@ try {
       coach.innerHTML =
         '<div class="cmdk-fab-coach__body">' +
           '<strong>Tap to search</strong>' +
-          '<span class="cmdk-fab-coach__sub">100+ Q&amp;A · 8 case studies</span>' +
+          '<span class="cmdk-fab-coach__sub">100+ Q&amp;A · 9 case studies</span>' +
         '</div>' +
         '<i class="cmdk-fab-coach__arrow" aria-hidden="true"></i>';
       document.body.appendChild(coach);
@@ -2982,7 +2854,7 @@ try {
           '<div class="boot-overlay__line"><span class="boot-overlay__prompt">$</span> <span class="boot-overlay__cmd" data-boot="cmd"></span><span class="boot-overlay__cursor">_</span></div>' +
           '<div class="boot-overlay__line boot-overlay__line--out" data-boot="line1">[ ok ] motion subsystem online</div>' +
           '<div class="boot-overlay__line boot-overlay__line--out" data-boot="line2">[ ok ] spotlight calibrated</div>' +
-          '<div class="boot-overlay__line boot-overlay__line--out" data-boot="line3">[ ok ] 8 case studies loaded</div>' +
+          '<div class="boot-overlay__line boot-overlay__line--out" data-boot="line3">[ ok ] 9 case studies loaded</div>' +
           '<div class="boot-overlay__line boot-overlay__line--out boot-overlay__line--final" data-boot="ready">→ welcome.</div>' +
         '</div>' +
       '</div>';
@@ -3076,7 +2948,7 @@ try {
       ].join(';');
 
       console.log('%cLEMMUEL · TURAYA', titleStyle);
-      console.log('%c> full-stack & mobile dev · 8 shipped case studies', subStyle);
+      console.log('%c> full-stack & mobile dev · 9 shipped case studies', subStyle);
       console.log(
         '%c\nYou opened devtools. That means you actually look at code.\n' +
         'The whole site is vanilla JS / CSS — no framework taxes.\n\n' +

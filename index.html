@@ -77,7 +77,7 @@
 		"@type": "WebSite",
 		"url": "https://kon2raya.netlify.app/",
 		"name": "Lemmuel Turaya Portfolio",
-		"description": "Full-stack & mobile developer portfolio — 8 LIVE case studies across logistics, real estate, HR, and autonomous AI engineering. Vue.js / Laravel / Flutter / Claude.",
+		"description": "Full-stack & mobile developer portfolio — 9 LIVE case studies across logistics, real estate, HR, and autonomous AI engineering. Vue.js / Laravel / Flutter / Claude.",
 		"inLanguage": "en-US",
 		"author": {
 			"@type": "Person",
@@ -94,16 +94,16 @@
 
 	<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="preconnect" href="https://api.counterapi.dev" crossorigin>
 	<link rel="dns-prefetch" href="https://api.github.com">
-	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-	<link rel="icon" href="images/logo.png" type="image/x-icon">
-	<link rel="apple-touch-icon" href="images/logo.png">
+	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+	<link rel="icon" href="images/logo-192.png" type="image/png">
+	<link rel="apple-touch-icon" href="images/logo-192.png">
 	<link rel="manifest" href="manifest.json">
 	<link rel="alternate" type="application/rss+xml" title="Portfolio Changelog (RSS)" href="/feed.xml">
 	<link rel="author" href="/humans.txt">
 
-	<link rel="preload" as="image" href="images/1615352107595.jpg">
+	<link rel="preload" as="image" href="images/portrait.webp" fetchpriority="high">
 
 	<link rel="stylesheet" href="css/portfolio-chat.css">
 	<link rel="stylesheet" href="css/site.css">
@@ -135,7 +135,7 @@
 	<!-- ============================ NAV ============================ -->
 	<header class="nav" data-nav>
 		<div class="nav__inner wrap">
-			<a class="nav__logo" href="#top" aria-label="Lemmuel Turaya, back to top">LT</a>
+			<a class="nav__logo" href="#top" aria-label="LT, Lemmuel Turaya, back to top">LT</a>
 			<a class="nav__email" href="mailto:turayalemmuel@gmail.com">turayalemmuel@gmail.com</a>
 			<button type="button" class="nav__toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links">menu</button>
 			<nav class="nav__links" id="nav-links" aria-label="Sections">
@@ -146,7 +146,7 @@
 				<a href="#projects">projects</a>
 				<a href="#arcade">arcade</a>
 				<a href="#contact">contact</a>
-				<button type="button" class="nav__ask" data-ask aria-label="Ask a question about Lemmuel (Ctrl+K)"><kbd>&#8984;K</kbd> ask</button>
+				<button type="button" class="nav__ask" data-ask aria-label="&#8984;K ask a question about Lemmuel (or Ctrl+K)"><kbd>&#8984;K</kbd> ask</button>
 				<button type="button" class="nav__ask" data-theme-toggle aria-pressed="false" hidden>brutal</button>
 				<a class="nav__resume" href="resume.pdf" download>resume.pdf &darr;</a>
 			</nav>
@@ -165,7 +165,7 @@
 
 				<figure class="portrait" data-follow data-split>
 					<span class="portrait__glow" aria-hidden="true"></span>
-					<img src="images/1615352107595.jpg" alt="Lemmuel Turaya" width="800" height="800" fetchpriority="high">
+					<img src="images/portrait.webp" alt="Lemmuel Turaya" width="800" height="800" fetchpriority="high">
 					<canvas class="portrait__ascii" data-ascii aria-hidden="true"></canvas>
 					<span class="portrait__divider" aria-hidden="true"></span>
 					<figcaption class="portrait__tags" aria-hidden="true"><span>human.jpg</span><span>&lt;coder /&gt;</span></figcaption>
@@ -705,7 +705,7 @@
 			<div class="projects" data-projects>
 				<article class="project" data-tags="live">
 					<a href="https://portal.pamanaland.com/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/website-background-photo_pamanaland.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/website-background-photo_pamanaland.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live</span>
 						<h3>Pamanaland Realty MS</h3>
 						<p>Realty management portal &middot; Full-stack</p>
@@ -715,7 +715,7 @@
 				</article>
 				<article class="project" data-tags="live">
 					<a href="https://portal.jbcmarketing.com.ph/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/website-background-photo.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/website-background-photo.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live</span>
 						<h3>JBC Commission MS</h3>
 						<p>Sales commission management system</p>
@@ -725,7 +725,7 @@
 				</article>
 				<article class="project" data-tags="live">
 					<a href="https://uphdjgtmedicaluniversity.edu.ph/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/Website-cover-photos.jpg)"></span>
+						<img class="project__thumb" src="images/thumbs/Website-cover-photos.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live</span>
 						<h3>UPHDJGT Medical University</h3>
 						<p>Institutional website &middot; CMS</p>
@@ -749,7 +749,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live">
 					<a href="https://kon2raya.netlify.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/thumb-3.png)"></span>
+						<img class="project__thumb" src="images/thumbs/thumb-3.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live</span>
 						<h3>This Portfolio</h3>
 						<p>Hand-crafted HTML / CSS / JS &middot; Netlify</p>
@@ -759,7 +759,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live">
 					<a href="https://jbcmarketing.com.ph/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/website-background-photo.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/website-background-photo.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live</span>
 						<h3>JBC Marketing</h3>
 						<p>Corporate website &middot; WordPress</p>
@@ -769,7 +769,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://huling-byahe.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-huling-byahe.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-huling-byahe.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Huling Byahe</h3>
 						<p>Jeepney ghost-story arcade game &middot; browser</p>
@@ -779,7 +779,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://ahas-sa-fiesta.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-ahas.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-ahas.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Ahas sa Fiesta</h3>
 						<p>Pinoy fiesta snake game &middot; browser</p>
@@ -789,7 +789,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://tambayan-arcade.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-tambayan.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-tambayan.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Tambayan Arcade</h3>
 						<p>Pinoy browser game portal &middot; 8 games</p>
@@ -799,7 +799,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://bantay-kubo.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-bantay-kubo.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-bantay-kubo.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Bantay Kubo</h3>
 						<p>Jeepney tank game guarding the bahay kubo &middot; browser</p>
@@ -809,7 +809,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://habulan.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-habulan.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-habulan.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Habulan sa Palengke</h3>
 						<p>Palengke maze-chase game &middot; browser</p>
@@ -819,7 +819,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://bagong-taon.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-bagong-taon.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-bagong-taon.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Bagong Taon</h3>
 						<p>New Year&rsquo;s Eve maze-bomber &middot; browser</p>
@@ -829,7 +829,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://tawid-edsa.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-tawid-edsa.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-tawid-edsa.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Tawid EDSA</h3>
 						<p>Rainy EDSA lane-crossing game &middot; browser</p>
@@ -839,7 +839,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://lipat-bahay.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-lipat-bahay.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-lipat-bahay.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Lipat-Bahay</h3>
 						<p>Story-driven 3D pushing puzzle &middot; browser</p>
@@ -849,7 +849,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://kakanin-crush.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-kakanin-crush.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-kakanin-crush.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Kakanin Crush</h3>
 						<p>3D match-3 of Filipino rice cakes &middot; browser</p>
@@ -859,7 +859,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://aswang-apocalypse.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-aswang-apocalypse.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-aswang-apocalypse.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Aswang Apocalypse</h3>
 						<p>Endless monster-horde survival with a replay-verified daily leaderboard &middot; browser</p>
@@ -869,7 +869,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://hollow-blocks.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-hollow-blocks.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-hollow-blocks.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Hollow Blocks</h3>
 						<p>Construction-site falling-block game &middot; browser &middot; on itch.io</p>
@@ -879,7 +879,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://tumbang-preso-3d.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-tumbang-preso.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-tumbang-preso.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Tumbang Preso</h3>
 						<p>First-person Filipino street game in 3D &middot; browser</p>
@@ -889,7 +889,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://bakbakan.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-bakbakan.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-bakbakan.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Bakbakan sa Kanto</h3>
 						<p>3D Pinoy street fighter &middot; browser</p>
@@ -899,7 +899,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="live games">
 					<a href="https://isang-tira.vercel.app/" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/trophy-isang-tira.webp)"></span>
+						<img class="project__thumb" src="images/thumbs/trophy-isang-tira.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status">live &middot; game</span>
 						<h3>Isang Tira</h3>
 						<p>Daily Sungka puzzle &middot; browser</p>
@@ -909,7 +909,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="prototype">
 					<a href="https://www.figma.com/proto/z7exUfwlkLGhuFIf9PQuNh/Wireframe?node-id=276-298&amp;p=f&amp;t=HDccOUdPqOuEzcTL-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=196%3A1141" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/15-astounding-facts-about-figma-1695676043.jpg)"></span>
+						<img class="project__thumb" src="images/thumbs/15-astounding-facts-about-figma-1695676043.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status project__status--dim">prototype</span>
 						<h3>Uratex New Portal</h3>
 						<p>Internal portal prototype &middot; Figma</p>
@@ -919,7 +919,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="archive">
 					<a href="https://www.deviantart.com/lemmuelturaya" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/vexel.jpg)"></span>
+						<img class="project__thumb" src="images/thumbs/vexel.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status project__status--dim">archive</span>
 						<h3>Vexel Portraits &amp; Designs</h3>
 						<p>Personal art collection &middot; DeviantArt</p>
@@ -929,7 +929,7 @@ parseMobile('09171234567');
 				</article>
 				<article class="project" data-tags="archive">
 					<a href="https://www.deviantart.com/lemmuelturaya/art/BPC-BINAN-PRESS-CORPS-LOGO-804539305" target="_blank" rel="noopener noreferrer">
-						<span class="project__thumb" style="background-image:url(images/bpc__binan_press_corps__logo_by_lemmuelturaya_ddb02i1-pre.jpg)"></span>
+						<img class="project__thumb" src="images/thumbs/bpc__binan_press_corps__logo_by_lemmuelturaya_ddb02i1-pre.webp" alt="" loading="lazy" decoding="async" width="640" height="400">
 						<span class="project__status project__status--dim">archive</span>
 						<h3>Bi&ntilde;an Press Corps</h3>
 						<p>Logo &amp; brand identity</p>
@@ -999,7 +999,6 @@ parseMobile('09171234567');
 				<div class="card activity__graph">
 					<p class="card__mark commit-graph-label">// last 6 months &middot; contribution heatmap</p>
 					<div class="commit-graph" data-commit-graph aria-hidden="true"></div>
-					<p class="activity__views">site views: <strong data-views>&mdash;</strong></p>
 				</div>
 				<div class="card">
 					<p class="card__mark">recent repos</p>

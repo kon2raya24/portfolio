@@ -10,8 +10,20 @@
   <managingEditor>turayalemmuel@gmail.com (Lemmuel Turaya)</managingEditor>
   <webMaster>turayalemmuel@gmail.com (Lemmuel Turaya)</webMaster>
   <generator>hand-written, no static-site generator</generator>
-  <lastBuildDate>Wed, 28 Oct 2026 12:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 17:00:00 +0800</lastBuildDate>
   <ttl>1440</ttl>
+
+  <item>
+    <title>v8.7 — A lighter front page: 3.1 MB down to about 220 KB</title>
+    <link>https://kon2raya.netlify.app/changelog.html#v8-7</link>
+    <guid isPermaLink="false">portfolio-v8.7-2026-12-28</guid>
+    <pubDate>Mon, 28 Dec 2026 17:00:00 +0800</pubDate>
+    <category>performance</category>
+    <description><![CDATA[
+      Resized, lazy-loaded project thumbnails and non-blocking fonts cut the first load from 3.1 MB to about 220 KB. Plus
+      accessibility fixes, and the site-views counter is gone because the service behind it shut down.
+    ]]></description>
+  </item>
 
   <item>
     <title>v8.6 — Brutalist theme: raw HTML, one switch in the nav</title>

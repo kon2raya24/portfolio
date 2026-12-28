@@ -5957,16 +5957,6 @@ body.orbital3d-active { overflow: hidden; }
   min-width: 28px;
   transition: color 0.25s;
 }
-.live-stats__val.is-bumped {
-  color: var(--brand);
-  text-shadow: 0 0 10px color-mix(in srgb, var(--brand) 60%, transparent);
-  animation: bump 0.4s ease;
-}
-@keyframes bump {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.18); }
-  100% { transform: scale(1); }
-}
 @media (max-width: 640px) {
   .live-stats { gap: 14px; font-size: 10.5px; }
 }
@@ -7014,9 +7004,7 @@ a.btn:focus-visible {
 :root[data-theme="light"] #fh5co-header .tagline { color: rgba(10, 30, 60, 0.78) !important; }
 
 /* Live stats footer values */
-:root[data-theme="light"] [data-live="total"],
-:root[data-theme="light"] [data-live="session"],
-:root[data-theme="light"] [data-live="refresh"] { color: #00667a !important; }
+:root[data-theme="light"] [data-live="session"] { color: #00667a !important; }
 
 /* ============================================================
    Round-2.5 hotfix — remaining light-mode contrast bugs

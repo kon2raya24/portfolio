@@ -15,7 +15,7 @@ Policy: https://kon2raya.netlify.app/.well-known/security.txt
 # I'll acknowledge within 7 days and credit you if you'd like.
 #
 # Out of scope:
-#   - Third-party services (Netlify, counterapi.dev, GitHub API, Cal.com)
+#   - Third-party services (Netlify, GitHub API, Cal.com)
 #   - Social engineering / phishing reports of the email address itself
 #   - DoS / volumetric attacks
 #

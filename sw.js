@@ -2,9 +2,9 @@
    strategy:
      - same-origin static assets: stale-while-revalidate
      - same-origin HTML pages: stale-while-revalidate (cap), falls back to cached index
-     - cross-origin api calls (github/counterapi): network-only, no caching
+     - cross-origin api calls (github): network-only, no caching
 */
-const VERSION = 'pf-v160-2026-11-04';
+const VERSION = 'pf-v161-2026-12-28';
 const STATIC_CACHE = 'pf-static-' + VERSION;
 const PAGE_CACHE   = 'pf-pages-'  + VERSION;
 

@@ -67,6 +67,7 @@ body::before {
 @keyframes edge-breathe { to { opacity: 0.65; } }
 
 img { max-width: 100%; height: auto; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: #e9d5ff; }
 h1, h2, h3 { color: var(--heading); margin: 0; line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
@@ -316,10 +317,11 @@ html.is-ready .hero__bar, html.is-ready .stats li, html.is-ready .nav { animatio
 .sec h2 { font-size: clamp(40px, 6vw, 84px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
 .sec__intro { color: var(--dim); margin: 20px 0 0; font-size: 18px; max-width: 64ch; }
 .sec__foot { margin: 28px 0 0; color: var(--dim); font-size: 15px; }
+.sec__foot a, .sec__intro a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* about */
 .statement { font: 500 clamp(24px, 3vw, 40px)/1.28 var(--font); letter-spacing: -0.02em; color: var(--heading); max-width: 30ch; margin: 0 0 56px; }
-.statement .wd { opacity: 0.16; transition: opacity 0.4s var(--ease), color 0.4s; }
+.statement .wd { opacity: 0.45; transition: opacity 0.4s var(--ease), color 0.4s; }
 .statement .wd.is-lit { opacity: 1; }
 html:not(.js) .statement .wd { opacity: 1; }
 .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
@@ -482,7 +484,7 @@ html:not(.js) .filters { display: none; }
 .filter { background: none; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--dim); font: 500 13px var(--font); padding: 8px 18px; cursor: pointer; transition: color 0.2s, border-color 0.2s, background-color 0.3s; }
 .filter:hover { color: var(--heading); border-color: var(--accent); }
 .filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.filter span { opacity: 0.7; }
+.filter span { opacity: 0.85; }
 .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .project a {
 	--gx: 50%; --gy: 50%; position: relative; display: flex; flex-direction: column; gap: 4px; height: 100%; overflow: hidden;
@@ -492,7 +494,7 @@ html:not(.js) .filters { display: none; }
 	transition: transform 0.5s var(--ease), border-color 0.3s;
 }
 .project a:hover { border-color: rgba(196, 181, 253, 0.35); color: var(--text); }
-.project__thumb { display: block; aspect-ratio: 16 / 10; background: var(--surface-solid) center / cover no-repeat; border-bottom: 1px solid var(--line); margin-bottom: 12px; transition: transform 0.8s var(--ease); }
+.project__thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-solid) center / cover no-repeat; border-bottom: 1px solid var(--line); margin-bottom: 12px; transition: transform 0.8s var(--ease); }
 .project a:hover .project__thumb { transform: scale(1.07); }
 .project__thumb--code { display: flex; align-items: center; padding: 12px; }
 .project__thumb--code code { font: 400 11px/1.5 var(--mono); color: var(--accent); white-space: pre; }
@@ -578,7 +580,6 @@ html:not(.js) .arcade__play { display: none; }
 .commit-graph-label span { color: var(--heading); }
 .commit-graph-label em, .commit-graph-meta em { color: var(--dim); font-style: normal; }
 .commit-graph-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; font: 400 12px var(--mono); color: var(--dim); }
-.activity__views { margin: 12px 0 0; font: 400 13px var(--mono); color: var(--dim); }
 .repos, .gitlog { list-style: none; font: 400 13px/1.5 var(--mono); }
 .repos > li { padding: 8px 0; border-top: 1px dashed var(--line); }
 .repos > li:first-child { border-top: 0; padding-top: 0; }
@@ -639,7 +640,7 @@ html:not(.js) .arcade__play { display: none; }
 .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 36px; border-top: 1px solid var(--line); }
 .foot p { margin: 0; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.foot a:not(.foot__big) { color: var(--dim); }
+.foot a:not(.foot__big) { color: var(--dim); padding: 4px 0; }
 .foot a:not(.foot__big):hover { color: var(--accent); }
 
 /* chat widget */
@@ -883,7 +884,7 @@ html.hs-on .hs-ghost em { font: italic 400 1.08em/1 'Instrument Serif', Georgia,
 	.cases { padding-inline: 16px; }
 	.case { padding: 28px 22px; }
 	.services, .stack, .activity, .principles, .form__grid { grid-template-columns: 1fr; }
-	.projects { grid-template-columns: 1fr 1fr; gap: 10px; }
+	.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 	.project .chips { display: none; }
 	.stats li { padding-left: 16px; }
 	.stats strong { font-size: 36px; }

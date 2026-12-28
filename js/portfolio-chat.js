@@ -226,7 +226,7 @@
     { q: "Are you senior, mid-level, or junior?",
       aliases: ["senior", "mid level", "midlevel", "junior", "seniority", "level", "title", "role level"],
       category: "about",
-      a: "<strong>Senior-leaning mid-to-senior</strong> on the IC track. 6+ yrs · 8 published case studies · architectural ownership on multiple shipped systems. Titles have lagged scope (typical PH market). Happy to discuss leveling on a call." },
+      a: "<strong>Senior-leaning mid-to-senior</strong> on the IC track. 6+ yrs · 9 published case studies · architectural ownership on multiple shipped systems. Titles have lagged scope (typical PH market). Happy to discuss leveling on a call." },
 
     { q: "When did you start coding?",
       aliases: ["how did you get into coding", "start coding", "career start", "first job", "got into programming", "how did you start"],
